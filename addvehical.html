@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMart | Sell Your Vehicle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">AutoMart</a>
+      <nav class="main-nav">
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#featured">Featured</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="add-vehicle.html">Sell Vehicle</a>
+      </nav>
+      <a href="index.html" class="btn btn-secondary">Back to Marketplace</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <span class="eyebrow">Sell with confidence</span>
+        <h1>List your vehicle in just a few steps</h1>
+        <p>Fill in your car details, upload your asking price, and get connected with buyers through our trusted marketplace.</p>
+        <div class="hero-actions">
+          <a href="#sell-form" class="btn btn-primary">Start listing</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Seller entering car details" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container form-section" id="sell-form">
+    <div class="section-header">
+      <p class="section-label">Sell Your Vehicle</p>
+      <h2>Submit your car details</h2>
+      <p class="featured-description">Provide your contact and vehicle information to list your vehicle for sale on AutoMart.</p>
+    </div>
+
+    <form id="vehicle-form" class="form-grid" novalidate>
+      <label>
+        Full name
+        <input type="text" name="name" placeholder="Jane Doe" pattern="[A-Za-z\s]+" title="Name should contain only letters and spaces" required />
+        <span class="error-message" data-field="name"></span>
+      </label>
+      <label>
+        Email address
+        <input type="email" name="email" placeholder="jane@example.com" required />
+        <span class="error-message" data-field="email"></span>
+      </label>
+      <label>
+        Phone number
+        <input type="text" name="phone" placeholder="03000000000" pattern="0\d{10}" title="Phone must be in format: 03000000000" maxlength="11" required />
+        <span class="error-message" data-field="phone"></span>
+      </label>
+      <label>
+        Vehicle category
+        <select name="category" required>
+          <option value="">Select category</option>
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV</option>
+          <option value="truck">Truck</option>
+          <option value="electric">Electric</option>
+          <option value="motorcycle">Motorcycle</option>
+        </select>
+        <span class="error-message" data-field="category"></span>
+      </label>
+      <label>
+        Make and model
+        <input type="text" name="makeModel" placeholder="Toyota Camry" required />
+        <span class="error-message" data-field="makeModel"></span>
+      </label>
+      <label>
+        Year
+        <input type="number" name="year" placeholder="2024" min="1900" max="2030" required />
+        <span class="error-message" data-field="year"></span>
+      </label>
+      <label>
+        Mileage
+        <input type="text" name="mileage" placeholder="45,000" pattern="[0-9,]+" title="Mileage should contain only numbers" required />
+        <span class="error-message" data-field="mileage"></span>
+      </label>
+      <label>
+        Asking price
+        <input type="text" name="price" placeholder="35000" pattern="[0-9]+" title="Price should contain only numbers" required />
+        <span class="error-message" data-field="price"></span>
+      </label>
+      <label class="full-width">
+        Vehicle notes
+        <textarea name="notes" rows="4" placeholder="Add condition, upgrades, or seller notes."></textarea>
+      </label>
+      <div class="form-actions full-width">
+        <button type="submit" class="btn btn-primary">Submit vehicle</button>
+        <p class="form-alert" id="form-alert" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    const vehicleForm = document.getElementById('vehicle-form');
+    const formAlert = document.getElementById('form-alert');
+
+    // Validation rules
+    const validationRules = {
+      name: {
+        validate: (value) => /^[A-Za-z\s]+$/.test(value) && value.trim().length > 0,
+        message: 'Name must contain only letters and spaces'
+      },
+      email: {
+        validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),
+        message: 'Please enter a valid email address'
+      },
+      phone: {
+        validate: (value) => /^0\d{10}$/.test(value.replace(/\s/g, '')),
+        message: 'Phone must be in format: 03000000000 (11 digits starting with 0)'
+      },
+      category: {
+        validate: (value) => value !== '',
+        message: 'Please select a vehicle category'
+      },
+      makeModel: {
+        validate: (value) => value.trim().length > 0,
+        message: 'Please enter make and model'
+      },
+      year: {
+        validate: (value) => {
+          const year = parseInt(value);
+          const currentYear = new Date().getFullYear();
+          return year >= 1900 && year <= currentYear + 1;
+        },
+        message: 'Year must be valid (1900 to current year)'
+      },
+      mileage: {
+        validate: (value) => /^[0-9,]+$/.test(value),
+        message: 'Mileage must contain only numbers'
+      },
+      price: {
+        validate: (value) => /^[0-9]+$/.test(value),
+        message: 'Price must contain only numbers'
+      }
+    };
+
+    // Clear error message when user starts typing
+    const inputs = vehicleForm.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('input', () => {
+        const errorSpan = document.querySelector(`[data-field="${input.name}"]`);
+        if (errorSpan) {
+          errorSpan.textContent = '';
+          errorSpan.style.display = 'none';
+        }
+      });
+    });
+
+    // Validate individual fields
+    function validateField(fieldName, value) {
+      if (validationRules[fieldName]) {
+        const isValid = validationRules[fieldName].validate(value);
+        const errorSpan = document.querySelector(`[data-field="${fieldName}"]`);
+        
+        if (!isValid && errorSpan) {
+          errorSpan.textContent = validationRules[fieldName].message;
+          errorSpan.style.display = 'block';
+          errorSpan.style.color = '#dc2626';
+          errorSpan.style.fontSize = '0.85rem';
+          errorSpan.style.marginTop = '0.4rem';
+          errorSpan.style.fontWeight = '500';
+        }
+        return isValid;
+      }
+      return true;
+    }
+
+    // Validate entire form
+    function validateForm() {
+      let isValid = true;
+      const formData = new FormData(vehicleForm);
+      
+      for (const [fieldName, value] of formData.entries()) {
+        if (!validateField(fieldName, value)) {
+          isValid = false;
+        }
+      }
+      return isValid;
+    }
+
+    vehicleForm.addEventListener('submit', event => {
+      event.preventDefault();
+      formAlert.textContent = '';
+      formAlert.style.display = 'none';
+      
+      if (validateForm()) {
+        formAlert.textContent = 'Thank you! Your vehicle details have been received. Our team will contact you soon.';
+        formAlert.style.display = 'block';
+        formAlert.style.color = '#16a34a';
+        vehicleForm.reset();
+        setTimeout(() => {
+          formAlert.textContent = '';
+          formAlert.style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand">AutoMart</a>
+        <p>Buy, sell, and trade vehicles with confidence. A modern marketplace for automotive shoppers.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#featured">Featured</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@automart.com</p>
+        <p>Phone: +1 800 555 0123</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 AutoMart. All rights reserved.</p>
+  </footer>
+</body>
+</html>

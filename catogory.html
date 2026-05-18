@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMart | Category Listings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">AutoMart</a>
+      <nav class="main-nav">
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#featured">Featured</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a href="index.html" class="btn btn-primary">Back Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="featured-section" id="category-results">
+      <div class="section-header">
+        <p class="section-label">Category Listings</p>
+        <h2 id="category-title">Loading listings...</h2>
+        <p class="featured-description" id="category-description">Choose a category to view available vehicles.</p>
+      </div>
+      <div class="grid featured-grid" id="category-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const categoryGrid = document.getElementById('category-grid');
+    const categoryTitle = document.getElementById('category-title');
+    const categoryDescription = document.getElementById('category-description');
+
+    const vehicles = {
+      sedan: [
+        {title: '2024 Executive Sedan', desc: 'Fully loaded model with leather interior and advanced safety.', price: '$37,900', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', alt: 'Luxury sedan'},
+        {title: '2023 Premium Sedan', desc: 'Smooth ride, efficient engine, and smart driver assistance.', price: '$34,200', image: 'https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=900&q=80', alt: 'Premium sedan'},
+      ],
+      suv: [
+        {title: '2023 Family SUV', desc: 'Roomy seating, advanced safety, and intelligent drive assist.', price: '$42,500', image: 'https://images.unsplash.com/photo-1518481614465-9d7dd7d31f95?auto=format&fit=crop&w=900&q=80', alt: 'White SUV'},
+        {title: '2024 Adventure SUV', desc: 'All-wheel drive comfort with premium cargo space.', price: '$45,800', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80', alt: 'Adventure SUV'},
+      ],
+      truck: [
+        {title: '2024 Workhorse Truck', desc: 'Heavy-duty performance with superior towing capacity.', price: '$55,300', image: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80', alt: 'Work truck'},
+        {title: '2023 Off-Road Pickup', desc: 'Rugged design and powerful drivetrain for any terrain.', price: '$49,700', image: 'https://images.unsplash.com/photo-1510664403251-018fdfc6fc88?auto=format&fit=crop&w=900&q=80', alt: 'Off-road pickup'},
+      ],
+      electric: [
+        {title: '2025 Electric Crossover', desc: 'Zero emissions, long range, quick charging support.', price: '$48,000', image: 'https://images.unsplash.com/photo-1517260739338-117f01a9112c?auto=format&fit=crop&w=900&q=80', alt: 'Electric crossover'},
+        {title: '2024 Urban EV', desc: 'Compact, quiet, and efficient with intelligent cockpit features.', price: '$39,900', image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80', alt: 'Urban EV'},
+      ],
+      motorcycle: [
+        {title: '2024 Sport Motorcycle', desc: 'High performance bike with sleek style and responsive handling.', price: '$18,600', image: 'https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=80', alt: 'Sport motorcycle'},
+        {title: '2023 Touring Cruiser', desc: 'Comfortable long-distance riding with premium finishes.', price: '$21,400', image: 'https://images.unsplash.com/photo-1515169273895-7511c43db7f7?auto=format&fit=crop&w=900&q=80', alt: 'Touring motorcycle'},
+      ],
+    };
+
+    function getCategoryFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('category') || 'all';
+    }
+
+    function formatCategoryLabel(category) {
+      if (category === 'suv') return 'SUVs & Crossovers';
+      if (category === 'motorcycle') return 'Motorcycles';
+      if (category === 'all') return 'All Vehicles';
+      return category.charAt(0).toUpperCase() + category.slice(1);
+    }
+
+    function renderCategory(category) {
+      const list = category === 'all' ? Object.values(vehicles).flat() : vehicles[category] || [];
+      categoryTitle.textContent = `${formatCategoryLabel(category)} Listings`;
+      categoryDescription.textContent = category === 'all'
+        ? 'Browse the full selection of vehicles across all categories.'
+        : `Explore the best available ${formatCategoryLabel(category).toLowerCase()} in our marketplace.`;
+
+      if (!list.length) {
+        categoryGrid.innerHTML = '<p>No listings found for this category.</p>';
+        return;
+      }
+
+      categoryGrid.innerHTML = list.map(item => `
+        <article class="card listing-card">
+          <img src="${item.image}" alt="${item.alt}" />
+          <div class="card-body">
+            <div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <span class="price">${item.price}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderCategory(getCategoryFromQuery());
+  </script>
+</body>
+</html>

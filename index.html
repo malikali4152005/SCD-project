@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMart | Buy & Sell Vehicles</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">AutoMart</a>
+      <nav class="main-nav">
+        <a href="#categories">Categories</a>
+        <a href="#featured">Featured</a>
+        <a href="#contact">Contact</a>
+        <a href="add-vehicle.html">Sell Vehicle</a>
+      </nav>
+      <a href="add-vehicle.html" class="btn btn-primary">Sell Your Vehicle</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <span class="eyebrow">Trusted vehicle marketplace</span>
+        <h1>Buy and Sell Cars, Trucks, SUVs and More</h1>
+        <p>Explore premium listings, compare models, and find the perfect vehicle for your budget with secure buyer and seller tools.</p>
+        <div class="hero-actions">
+          <a href="#categories" class="btn btn-primary">Browse Categories</a>
+          <a href="#featured" class="btn btn-secondary">View Featured Deals</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80" alt="Showroom vehicle" />
+      </div>
+    </div>
+  </section>
+
+  <section class="search-bar container">
+    <div class="search-card">
+      <label for="search-input">Find your next vehicle</label>
+      <div class="search-fields">
+        <input id="search-input" type="search" placeholder="Search by make, model, or city" />
+        <select aria-label="Select category">
+          <option>All categories</option>
+          <option>Sedan</option>
+          <option>SUV</option>
+          <option>Truck</option>
+          <option>Electric</option>
+          <option>Motorcycle</option>
+        </select>
+        <button class="btn btn-primary">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="container categories-section">
+    <div class="section-header">
+      <p class="section-label">Vehicle Categories</p>
+      <h2>Shop by category</h2>
+    </div>
+    <div class="grid cards-grid">
+      <a class="card category-card" href="category.html?category=sedan">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=900&q=80" alt="Sedan" />
+        </div>
+        <h3>Sedans</h3>
+        <p>Reliable daily drivers with advanced comfort and style for modern commuters.</p>
+      </a>
+      <a class="card category-card" href="category.html?category=suv">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=900&q=80" alt="SUV" />
+        </div>
+        <h3>SUVs & Crossovers</h3>
+        <p>Spacious family SUVs built for comfort, safety, and capability on every route.</p>
+      </a>
+      <a class="card category-card" href="category.html?category=truck">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=900&q=80" alt="Truck" />
+        </div>
+        <h3>Trucks</h3>
+        <p>Powerful trucks ready for haul, work, or adventure with premium towing options.</p>
+      </a>
+      <a class="card category-card" href="category.html?category=electric">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80" alt="Electric vehicle" />
+        </div>
+        <h3>Electric</h3>
+        <p>Eco-friendly electric vehicles with next-gen technology and low running costs.</p>
+      </a>
+      <a class="card category-card" href="category.html?category=motorcycle">
+        <div class="category-image">
+          <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=900&q=80" alt="Motorcycle" />
+        </div>
+        <h3>Motorcycles</h3>
+        <p>Sport, touring, and cruiser bikes for riders who want speed, style, and freedom.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="featured" class="container featured-section">
+    <div class="section-header">
+      <p class="section-label">Featured Listings</p>
+      <h2 id="featured-title">Popular vehicles available now</h2>
+      <p class="featured-description">Browse our most popular listings across all vehicle categories.</p>
+    </div>
+    <div class="grid featured-grid">
+      <article class="card listing-card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Luxury sedan" />
+        <div class="card-body">
+          <div>
+            <h3>2024 Executive Sedan</h3>
+            <p>Fully loaded model, premium interior, low mileage.</p>
+          </div>
+          <span class="price">$37,900</span>
+        </div>
+      </article>
+      <article class="card listing-card">
+        <img src="https://images.unsplash.com/photo-1518481614465-9d7dd7d31f95?auto=format&fit=crop&w=900&q=80" alt="White SUV" />
+        <div class="card-body">
+          <div>
+            <h3>2023 Family SUV</h3>
+            <p>Roomy seating, advanced safety, and intelligent drive assist.</p>
+          </div>
+          <span class="price">$42,500</span>
+        </div>
+      </article>
+      <article class="card listing-card">
+        <img src="https://images.unsplash.com/photo-1517260739338-117f01a9112c?auto=format&fit=crop&w=900&q=80" alt="Electric vehicle" />
+        <div class="card-body">
+          <div>
+            <h3>2025 Electric Crossover</h3>
+            <p>Zero emissions, long range, quick charging support.</p>
+          </div>
+          <span class="price">$48,000</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="info-section container">
+    <div class="info-card">
+      <h2>Why AutoMart?</h2>
+      <p>We connect vetted buyers and sellers with premium vehicle listings, transparent pricing, and secure purchase support.</p>
+      <ul>
+        <li>Verified listings for every vehicle</li>
+        <li>Dedicated support for buyers and sellers</li>
+        <li>Fast quoting and trusted local offers</li>
+      </ul>
+    </div>
+    <div class="info-card stats-card">
+      <div>
+        <span class="stat">1,200+</span>
+        <p>Vehicles listed</p>
+      </div>
+      <div>
+        <span class="stat">98%</span>
+        <p>Buyer satisfaction</p>
+      </div>
+      <div>
+        <span class="stat">24/7</span>
+        <p>Support available</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container cta-section">
+    <div class="card cta-card">
+      <div>
+        <p class="section-label">Ready to sell?</p>
+        <h2>List your vehicle with AutoMart</h2>
+        <p class="featured-description">Use our dedicated seller page to submit your vehicle details and start connecting with buyers today.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="add-vehicle.html" class="btn btn-primary">Start listing</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#" class="brand">AutoMart</a>
+        <p>Buy, sell, and trade vehicles with confidence. A modern marketplace for automotive shoppers.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <a href="#categories">Categories</a>
+        <a href="#featured">Featured</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@automart.com</p>
+        <p>Phone: +1 800 555 0123</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 AutoMart. All rights reserved.</p>
+  </footer>
+</body>
+</html>
